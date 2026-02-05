@@ -82,7 +82,19 @@ class Studentheim_CPT_Dormitories {
             $post->ID,
             'url',
             true
-        )
+        );
+
+        $phone = get_post_meta(
+            $post->ID,
+            'phone',
+            true
+        );
+
+        $mail = get_post_meta(
+            $post->ID,
+            'mail',
+            true
+        );
 
         ?>
 
@@ -97,9 +109,7 @@ class Studentheim_CPT_Dormitories {
             <label>Ссылка :</label><br>
             <input name='url' type='text' class='url_input_cpt cpt' value='<?php echo $url; ?>'></input>
         </p>
-        <a href="<?php echo esc_url($url); ?>" target="_blank" class="button">
-        Перейти к оригиналу
-        </a>
+            <a href="<?php echo esc_url($url); ?>" target="_blank" class="button">Перейти к оригиналу</a>
         <p>
             <label>Цена (€):</label><br>
             <input name='price' type='number' class='price_input_cpt cpt' value='<?php echo esc_attr($price); ?>'></input>
@@ -125,6 +135,15 @@ class Studentheim_CPT_Dormitories {
             <input type='file' name='images[]' multiple accept='image/*'></input>
         </p>
 
+        <p>
+            <label>Телефон :</label><br>
+            <input type='tel' name='phone' class='phone_input_cpt cpt' value='<?php echo esc_attr($phone); ?>'></input>
+        </p>
+
+        <p>
+            <label>Почта :</label><br>
+            <input type='email' name='mail' class='mail_input_cpt cpt' value='<?php echo esc_attr($mail); ?>'></input>
+        <p>
         <?php
 
         if(!empty($images_adit) && is_array($images_adit)){
@@ -195,6 +214,22 @@ class Studentheim_CPT_Dormitories {
                 $post_id,
                 'url',
                 $_POST['url']
+            );
+        }
+
+        if (isset($_POST['phone'])){
+            update_post_meta(
+                $post_id,
+                'phone',
+                $_POST['phone']
+            );
+        }
+
+        if (isset($_POST['mail'])){
+            update_post_meta(
+                $post_id,
+                'mail',
+                $_POST['mail']
             );
         }
 
