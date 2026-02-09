@@ -1,8 +1,10 @@
 from django.db import models
 # from django.contrib.auth.models import User
 
+
 class Company(models.Model):
     name = models.CharField(max_length=255, unique=True)
+
 
 class Filial(models.Model):
     company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='filials')
@@ -14,12 +16,16 @@ class Filial(models.Model):
     email = models.CharField(max_length=255, default='')
     photos = models.JSONField(blank=True, default=list)
 
+    class Meta:
+        unique_together = ("company", "url")
     def __str__(self):
         return self.title
+
 
 class Facility(models.Model):
     filial = models.ForeignKey(Filial, on_delete=models.CASCADE, related_name="facilities")
     name = models.TextField()
+
 
 class RoomType(models.Model):
     filial = models.ForeignKey(Filial, on_delete=models.CASCADE, related_name="rooms")

@@ -14,10 +14,10 @@ def load():
         filial, _ = Filial.objects.update_or_create(
             company=company,
             url=basic_data["url"],
-            title = basic_data["title"],
-            location = basic_data["location"],
-            description = basic_data["description"],
             defaults={
+                "title": basic_data["title"],
+                "location": basic_data["location"],
+                "description": basic_data["description"],
                 "photos": basic_data["photos"],
                 "phone": basic_data["phone"],
                 "email": basic_data["email"]
