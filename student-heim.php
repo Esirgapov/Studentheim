@@ -12,8 +12,8 @@ if (!defined('ABSPATH')) {
 
 define('STUDENTHEIM_PATH', plugin_dir_path(__FILE__));
 
-require_once STUDENTHEIM_PATH . '/includes/cpt-dormitories.php';
-require_once STUDENTHEIM_PATH . '/includes/admin-menu.php';
+require_once STUDENTHEIM_PATH . '/includes/Storage/cpt-dormitories.php';
+require_once STUDENTHEIM_PATH . '/includes/Admin/admin-menu.php';
 
 new Studentheim_CPT_Dormitories();
 new Studentheim_Admin_Menu();
