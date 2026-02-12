@@ -98,15 +98,15 @@ def crawl():
     return data
 
 
-links = get_all_links()
-data = []
-for link in links:
-    data.append(parse_branch(link))
-try:
-    with open('json.json', 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-except:
-    print("error")
+# links = get_all_links()
+# data = []
+# for link in links:
+#     data.append(parse_branch(link))
+# try:
+#     with open('json.json', 'w', encoding='utf-8') as f:
+#         json.dump(data, f, ensure_ascii=False, indent=2)
+# except:
+#     print("error")
 
 # data = [{'url': 'https://www.wihast.at/haeuser/studentinnenwohnhaus-tendlergasse-1090-wien/', 'title': 'StudentInnenwohnhaus Tendlergasse', 'location': '1090  Wien, Tendlergasse 12', 'description': 'Das Wohnhaus befindet sich mitten im 9. Wiener Bezirk Alsergrund und bietet neben seiner idealen Lage zum Studieren auch eine optimale Anbindung fürs Shoppen und Party. Meduni, Universitätszahnklinik und die Hauptuni sind in wenigen Minuten zu erreichen. Eine tolle Anbindung ist durch die U6 Währingerstraße sowie diverse Staßenbahn Linien ebenso gegeben!', 'facilities': ['Auto\xadabstellplatz', 'Fitnessraum', 'Gemeinschafts\xadraum', 'Internet', 'Lernraum', 'Musik\xadübungsraum', 'Partyraum', 'Rad\xadabstellraum', 'Sauna', 'Terrasse', 'Waschküche'], 'pricing': {'Platz in Garconniere': '319'}, 'photos': ['https://www.wihast.at/wp-content/uploads/2020/04/20170706105213©Stephan_Doleschal-e1530516434126-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706123628©Stephan_Doleschal-e1530516539139-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706134858©Stephan_Doleschal-e1530516180343-1200x600.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706112551©Stephan_Doleschal-e1530516619509-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706102452©Stephan_Doleschal-e1530516458549-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706104500©Stephan_Doleschal-e1530516474187-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/08/20170706111559©Stephan_Doleschal-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706095301©Stephan_Doleschal-scaled-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706122836©Stephan_Doleschal-e1530516580422-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706095112©Stephan_Doleschal-e1530516275490-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706123315©Stephan_Doleschal-e1530516558866-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/04/20170706110118©Stephan_Doleschal-e1530516505814-1200x800.jpg', 'https://www.wihast.at/wp-content/uploads/2020/08/20170706134948©Stephan_Doleschal-1200x800.jpg'], 'phone': '+4315970662', 'email': 'info@wihast.at'}]
 # with open('temp.json', 'w') as f:
