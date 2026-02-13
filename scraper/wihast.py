@@ -3,28 +3,28 @@ import requests
 from bs4 import BeautifulSoup
 import json
 import re
+from urllib.parse import urljoin
 session = requests.Session()
 session.headers.update({
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 })
 
+
+BASE_URL = "https://www.wihast.at/haeuser/"
+
 def get_all_links():
-    url = "https://www.wihast.at/haeuser/"
-    
     try:
-        r = session.get(url, timeout=10)
+        r = session.get(BASE_URL, timeout=10)
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "lxml")
-        links = []
+        links = set()
         for a in soup.select("a.text-dark.text-decoration-none[href]"):
             href = a["href"]
-            if href.startswith("http"):
-                links.append(href)
-            else:
-                links.append("https://www.wihast.at" + href)
+            full_url = urljoin(BASE_URL, href) # Умная склейка ссылок
+            links.add(full_url)
         return list(set(links))
     except Exception as e:
-        print(f"Ошибка при получении ссылок: {e}")
+        print(f"[ERROR] Ошибка при получении ссылок: {e}")
         return []
     
 def parse_branch(url):
@@ -33,48 +33,54 @@ def parse_branch(url):
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "lxml")
 
-        title = soup.select_one(".text.position-relative")
-        location = soup.select_one(".dorm__header_address")
+        title_tag = soup.select_one(".text.position-relative")
+        title = title_tag.get_text(strip=True) if title_tag else None
+        
+        location_tag = soup.select_one(".dorm__header_address")
+        location = location_tag.get_text(strip=True) if location_tag else None
 
-        description = soup.select_one(".dorm-header-intro")
+        description_tag = soup.select_one(".dorm-header-intro")
+        description = description_tag.get_text()[:-1] if description_tag else ""
+        
         facilities = [i.get_text(strip=True) for i in soup.select(".icon-label.h5") if "Monat" not in i.get_text()]
         roomtype = [i.get_text(strip=True) for i in soup.select(".icon-wrap.mb-2 small")]
         
-
-        # prices = ["".join(filter(str.isdigit, i.get_text())) for i in soup.select(".col-12.col-md-4 .icon-label.h5")]
-        # pricing = dict(zip(roomtype, prices))
         prices_raw = [i.get_text(strip=True) for i in soup.select(".col-12.col-md-4 .icon-label.h5")]
         prices = []
         for p in prices_raw:
             match = re.search(r'(\d+[.,]?\d*)', p)
-            prices.append(match.group(1) if match else "N/A")
+            prices.append(match.group(1) if match else "None")
         
-        pricing = dict(zip(roomtype, prices))
-
+        if len(roomtype) != len(prices):
+            print(f"[WARN] Количество типов комнат и цен не совпадает: {url}")
+        else:
+            pricing = dict(zip(roomtype, prices))
 
         # Photos
         photos = set()
         for a in soup.select('[data-fancybox="gallery"]'):
             if a.get("href"):
-                photos.add(a["href"])
+                photos.add(urljoin(url, a["href"]))
             if a.get("data-src"):
-                photos.add(a["data-src"])
+                photos.add(urljoin(url, a["data-src"]))
 
         for div in soup.select("[style*='background-image']"):
             style = div.get("style")
             if "url(" in style:
-                photos.add(style.split("url(")[1].split(")")[0].replace("'", "").replace('"', ""))
+                photos.add(urljoin(url, style.split("url(")[1].split(")")[0].replace("'", "").replace('"', "")))
         
         phone_tag = soup.select_one('a[href^="tel:"]')
-        phone = phone_tag.get_text(strip=True).replace(" ", "") if phone_tag else "Nicht finden"
+        phone = phone_tag.get_text(strip=True).replace(" ", "") if phone_tag else "Not Found"
         
         email_tag = soup.select_one('a[href^="mailto:"]')
-        email = email_tag.get_text(strip=True) if email_tag else "Nicht finden"
+        email = email_tag.get_text(strip=True) if email_tag else "Not Found"
+
+        print(f'[INFO] Успешно: {title}')
         return {
             "url": url,
-            "title": title.get_text(strip=True) if title else None,
-            "location": location.get_text(strip=True) if location else None,
-            "description": description.get_text()[:-1],
+            "title": title,
+            "location": location,
+            "description": description,
             "facilities": facilities,
             "pricing": pricing,
             "photos": list(photos),
@@ -87,16 +93,26 @@ def parse_branch(url):
         return None
     
 def crawl():
+    print("Начинаем сбор ссылок...")
     data = []
     links = get_all_links()
-    for link in links:
-        try:
-            data.append(parse_branch(link))
-            time.sleep(1)
-        except Exception as e:
-            print(e)
+    print(f"Найдено общежитий: {len(links)}")
+    for i, link in enumerate(links, 1):
+        result = parse_branch(link)
+        if result:
+            print(f"[INFO] Обработка {result['title']}")
+            data.append(result)
+        else:
+            print(f"[ERROR] in {link}")
+        time.sleep(1)
+    try:
+        with open('json.json', 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print("error", e)
     return data
 
+crawl()
 
 # links = get_all_links()
 # data = []

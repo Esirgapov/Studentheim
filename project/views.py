@@ -1,10 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from .models import Filial
-from rest_framework import generics
-from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly, BasePermission
-from rest_framework.authentication import TokenAuthentication
-from api.serializers import FilialSerializer
 
 def index(request):
     data = Filial.objects.all()
     return render(request, 'index.html', {"data": data})
+
+def detailed_filial(request, pk):
+    data = get_object_or_404(Filial, pk=pk)
+    return render(request, 'detail.html', {"data": data})

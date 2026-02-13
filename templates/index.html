@@ -17,7 +17,7 @@
           <div class="card-body">
             <h5 class="card-title">{{dorm.title}}</h5>
             <p class="card-text">{{dorm.location}}</p>
-            <a href="" class="btn btn-primary">Подробнее</a>
+            <a href="{% url 'detailed_filial' dorm.pk %}" class="btn btn-primary">Подробнее</a>
           </div>
         </div>
       </div>
