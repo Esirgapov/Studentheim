@@ -7,4 +7,6 @@ def index(request):
 
 def detailed_filial(request, pk):
     data = get_object_or_404(Filial, pk=pk)
-    return render(request, 'detail.html', {"data": data})
+    rooms = data.rooms.all()
+    # print("Data: ", data.__dict__)
+    return render(request, 'detail.html', {"data": data, "rooms": rooms})
